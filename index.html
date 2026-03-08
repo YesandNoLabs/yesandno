@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yes and No — Design & Technology Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ed;
+      --grey: #8a8680;
+      --grey-light: #b0aaa3;
+      --accent: #c4b5a0;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      z-index: 9999;
+    }
+
+    ::selection {
+      background: rgba(196, 181, 160, 0.25);
+      color: var(--white);
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      padding: 2.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.15s forwards;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--grey);
+      font-style: italic;
+    }
+
+    nav a.contact-link {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    nav a.contact-link:hover {
+      color: var(--white);
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      padding: 7rem 0 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.35s forwards;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero .intro {
+      margin-top: 2rem;
+      font-size: 1.02rem;
+      color: var(--grey-light);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    .hero .intro span.hl {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--grey);
+      opacity: 0.25;
+      margin: 3.5rem 0;
+    }
+
+    /* ---- OFFERINGS ---- */
+    .work {
+      padding: 0.5rem 0 0;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.65s forwards;
+    }
+
+    .work .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 2rem;
+    }
+
+    .offerings {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .offering {
+      display: flex;
+      gap: 1.25rem;
+      align-items: baseline;
+    }
+
+    .offering .num {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      color: var(--grey);
+      opacity: 0.4;
+      flex-shrink: 0;
+      width: 22px;
+      padding-top: 2px;
+    }
+
+    .offering .content {
+      flex: 1;
+    }
+
+    .offering .title {
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+
+    .offering .desc {
+      font-size: 0.92rem;
+      color: var(--grey-light);
+      line-height: 1.65;
+    }
+
+    /* ---- PROOF POINT ---- */
+    .proof {
+      margin-top: 3.5rem;
+      padding: 1.75rem 0;
+      border-top: 1px solid rgba(138, 134, 128, 0.1);
+      border-bottom: 1px solid rgba(138, 134, 128, 0.1);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.85s forwards;
+    }
+
+    .proof .proof-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.7;
+      margin-bottom: 0.75rem;
+    }
+
+    .proof p {
+      font-size: 0.95rem;
+      color: var(--grey-light);
+      line-height: 1.7;
+    }
+
+    .proof p em {
+      font-style: italic;
+      color: var(--white);
+      font-weight: 300;
+    }
+
+    /* ---- BELIEF ---- */
+    .belief {
+      padding: 3.5rem 0 0;
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+
+    .belief p {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--white);
+      opacity: 0.8;
+      max-width: 560px;
+    }
+
+    .belief .bridge {
+      margin-top: 1rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--grey-light);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      padding: 3.5rem 0 3rem;
+      margin-top: 3.5rem;
+      border-top: 1px solid rgba(138, 134, 128, 0.12);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.15s forwards;
+    }
+
+    .footer .cta {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--white);
+      margin-bottom: 1.75rem;
+    }
+
+    .footer a.email {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 181, 160, 0.25);
+      padding-bottom: 3px;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .footer a.email:hover {
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .footer .sign-off {
+      margin-top: 4rem;
+      font-size: 0.72rem;
+      color: var(--grey);
+      opacity: 0.4;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .page {
+        padding: 0 1.5rem;
+      }
+
+      .hero {
+        padding: 4.5rem 0 1.5rem;
+      }
+
+      .offering {
+        gap: 1rem;
+      }
+
+      .divider {
+        margin: 2.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="logo">Yes <span>&</span> No</a>
+      <a href="mailto:hello@yesandno.studio" class="contact-link">Get in touch</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Design and technology studio for <em>creative founders.</em></h1>
+      <p class="intro">We build brand systems, design tools, and creative workflows for early-stage companies making something new. If you're moving fast and the idea is ahead of the language for it — <span class="hl">that's exactly where we work best.</span></p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- OFFERINGS -->
+    <section class="work">
+      <p class="section-label">What we do</p>
+      <div class="offerings">
+        <div class="offering">
+          <span class="num">01</span>
+          <div class="content">
+            <p class="title">Brand & Identity</p>
+            <p class="desc">Strategy, visual identity, and pitch decks for companies that need to look as sharp as their thinking. You get a working brand system, not a mood board.</p>
+          </div>
+        </div>
+        <div class="offering">
+          <span class="num">02</span>
+          <div class="content">
+            <p class="title">Design & Brand Tools</p>
+            <p class="desc">Products that turn messy process into clear output. We're building tools that let founders and creatives go from raw idea to structured reality without the usual friction.</p>
+          </div>
+        </div>
+        <div class="offering">
+          <span class="num">03</span>
+          <div class="content">
+            <p class="title">Creative Systems</p>
+            <p class="desc">AI-powered workflows and methodologies for teams and solo builders who need to move at the speed of their thinking, not the speed of their tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF POINT -->
+    <section class="proof">
+      <p class="proof-label">Currently building</p>
+      <p>An offline-first voice tool that captures ideas the moment they happen and gives them structure — <em>because the best thinking rarely waits for a blank screen.</em></p>
+    </section>
+
+    <!-- BELIEF -->
+    <section class="belief">
+      <p>We started Yes and No because the most important things people make start as thoughts nobody has the language for yet — and turning them into something real is rarely clean, never quick, and always harder than it looks.</p>
+      <p class="bridge">If that sounds familiar, you're probably our kind of person.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer">
+      <p class="cta">Let's talk.</p>
+      <a href="mailto:hello@yesandno.studio" class="email">hello@yesandno.studio</a>
+      <p class="sign-off">© Yes and No, 2026</p>
+    </section>
+
+  </div>
+</body>
+</html>
